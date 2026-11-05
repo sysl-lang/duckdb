@@ -7,7 +7,7 @@ database, bound through its C API. Module `sh.sysl.duckdb`.
 
 ```hocon
 dependencies {
-  duckdb { git = "github.com/sysl-lang/duckdb", version = "0.1.0" }
+  duckdb { git = "github.com/sysl-lang/duckdb", version = "0.1.1" }
 }
 ```
 
@@ -18,7 +18,7 @@ It ships no `.pc` file, so the header and library directories are passed:
 sysl test . --include-path duckdb=/opt/homebrew/include --link-path /opt/homebrew/lib
 ```
 
-Written against DuckDB 1.5.6 and sysl 0.1.0-alpha.11.
+Written against DuckDB 1.5.6; the tests also pass against DuckDB 2.0.0 and sysl 0.9.2.
 
 ## Usage
 

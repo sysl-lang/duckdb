@@ -170,17 +170,17 @@ extern "duckdb_library_version" library_version() -> *u8
 extern "duckdb_free" free(p: *u8)
 
 extern "duckdb_create_config" create_config(out: **Config) -> i32
-extern "duckdb_set_config" set_config(config: *Config, name: *u8, option: *u8) -> i32
+extern "duckdb_set_config" set_config(config: *Config, name: *const u8, option: *const u8) -> i32
 extern "duckdb_destroy_config" destroy_config(config: **Config)
 
-extern "duckdb_open_ext" open_ext(path: *u8, out: **Database, config: *Config, error: **u8) -> i32
+extern "duckdb_open_ext" open_ext(path: *const u8, out: **Database, config: *Config, error: **u8) -> i32
 extern "duckdb_close" close(db: **Database)
 extern "duckdb_connect" connect(db: *Database, out: **Connection) -> i32
 extern "duckdb_disconnect" disconnect(con: **Connection)
 extern "duckdb_interrupt" interrupt(con: *Connection)
 
 // ## Queries and the materialized result
-extern "duckdb_query" query(con: *Connection, sql: *u8, out: *Result) -> i32
+extern "duckdb_query" query(con: *Connection, sql: *const u8, out: *Result) -> i32
 extern "duckdb_destroy_result" destroy_result(r: *Result)
 extern "duckdb_result_error" result_error(r: *Result) -> *u8
 extern "duckdb_result_error_type" result_error_type(r: *Result) -> i32
@@ -203,7 +203,7 @@ extern "duckdb_vector_get_data" vector_data(v: *Vector) -> *u8
 extern "duckdb_vector_get_validity" vector_validity(v: *Vector) -> *u64
 extern "duckdb_vector_get_column_type" vector_column_type(v: *Vector) -> *LogicalType
 extern "duckdb_vector_ensure_validity_writable" vector_ensure_validity_writable(v: *Vector)
-extern "duckdb_vector_assign_string_element_len" vector_assign_string(v: *Vector, row: u64, s: *u8, n: u64)
+extern "duckdb_vector_assign_string_element_len" vector_assign_string(v: *Vector, row: u64, s: *const u8, n: u64)
 extern "duckdb_validity_row_is_valid" validity_row_is_valid(mask: *u64, row: u64) -> bool
 extern "duckdb_validity_set_row_invalid" validity_set_row_invalid(mask: *u64, row: u64)
 extern "duckdb_string_t_data" string_t_data(s: *StringT) -> *u8
@@ -233,7 +233,7 @@ extern "duckdb_union_type_member_name" union_type_name(t: *LogicalType, i: u64) 
 extern "duckdb_union_type_member_type" union_type_member(t: *LogicalType, i: u64) -> *LogicalType
 
 // ## Prepared statements
-extern "duckdb_prepare" prepare(con: *Connection, sql: *u8, out: **Prepared) -> i32
+extern "duckdb_prepare" prepare(con: *Connection, sql: *const u8, out: **Prepared) -> i32
 extern "duckdb_prepare_error" prepare_error(p: *Prepared) -> *u8
 extern "duckdb_destroy_prepare" destroy_prepare(p: **Prepared)
 extern "duckdb_nparams" nparams(p: *Prepared) -> u64
@@ -251,11 +251,11 @@ extern "duckdb_bind_decimal" bind_decimal(p: *Prepared, i: u64, v: Decimal) -> i
 extern "duckdb_bind_date" bind_date(p: *Prepared, i: u64, v: Date) -> i32
 extern "duckdb_bind_timestamp" bind_timestamp(p: *Prepared, i: u64, v: Timestamp) -> i32
 extern "duckdb_bind_interval" bind_interval(p: *Prepared, i: u64, v: Interval) -> i32
-extern "duckdb_bind_varchar_length" bind_varchar(p: *Prepared, i: u64, s: *u8, n: u64) -> i32
-extern "duckdb_bind_blob" bind_blob(p: *Prepared, i: u64, data: *u8, n: u64) -> i32
+extern "duckdb_bind_varchar_length" bind_varchar(p: *Prepared, i: u64, s: *const u8, n: u64) -> i32
+extern "duckdb_bind_blob" bind_blob(p: *Prepared, i: u64, data: *const u8, n: u64) -> i32
 
 // ## The appender
-extern "duckdb_appender_create" appender_create(con: *Connection, schema: *u8, table: *u8, out: **Appender) -> i32
+extern "duckdb_appender_create" appender_create(con: *Connection, schema: *const u8, table: *const u8, out: **Appender) -> i32
 extern "duckdb_appender_destroy" appender_destroy(a: **Appender) -> i32
 extern "duckdb_appender_error_data" appender_error_data(a: *Appender) -> *ErrorData
 extern "duckdb_appender_end_row" appender_end_row(a: *Appender) -> i32
@@ -268,8 +268,8 @@ extern "duckdb_append_double" append_double(a: *Appender, v: f64) -> i32
 extern "duckdb_append_hugeint" append_hugeint(a: *Appender, v: Hugeint) -> i32
 extern "duckdb_append_date" append_date(a: *Appender, v: Date) -> i32
 extern "duckdb_append_timestamp" append_timestamp(a: *Appender, v: Timestamp) -> i32
-extern "duckdb_append_varchar_length" append_varchar(a: *Appender, s: *u8, n: u64) -> i32
-extern "duckdb_append_blob" append_blob(a: *Appender, data: *u8, n: u64) -> i32
+extern "duckdb_append_varchar_length" append_varchar(a: *Appender, s: *const u8, n: u64) -> i32
+extern "duckdb_append_blob" append_blob(a: *Appender, data: *const u8, n: u64) -> i32
 
 extern "duckdb_error_data_message" error_data_message(e: *ErrorData) -> *u8
 extern "duckdb_destroy_error_data" destroy_error_data(e: **ErrorData)
@@ -280,13 +280,13 @@ extern "duckdb_destroy_error_data" destroy_error_data(e: **ErrorData)
 // slot is a `void *` with a destructor DuckDB runs when the function is dropped from the catalog.
 extern "duckdb_create_scalar_function" create_scalar_function() -> *ScalarFunction
 extern "duckdb_destroy_scalar_function" destroy_scalar_function(f: **ScalarFunction)
-extern "duckdb_scalar_function_set_name" scalar_function_set_name(f: *ScalarFunction, name: *u8)
+extern "duckdb_scalar_function_set_name" scalar_function_set_name(f: *ScalarFunction, name: *const u8)
 extern "duckdb_scalar_function_add_parameter" scalar_function_add_parameter(f: *ScalarFunction, t: *LogicalType)
 extern "duckdb_scalar_function_set_return_type" scalar_function_set_return_type(f: *ScalarFunction, t: *LogicalType)
 extern "duckdb_scalar_function_set_function" scalar_function_set_function(f: *ScalarFunction, body: *extern(*FunctionInfo, *DataChunk, *Vector) -> unit)
 extern "duckdb_scalar_function_set_extra_info" scalar_function_set_extra_info(f: *ScalarFunction, info: *u8, destroy: *extern(*u8) -> unit)
 extern "duckdb_scalar_function_get_extra_info" scalar_function_get_extra_info(info: *FunctionInfo) -> *u8
-extern "duckdb_scalar_function_set_error" scalar_function_set_error(info: *FunctionInfo, message: *u8)
+extern "duckdb_scalar_function_set_error" scalar_function_set_error(info: *FunctionInfo, message: *const u8)
 extern "duckdb_register_scalar_function" register_scalar_function(con: *Connection, f: *ScalarFunction) -> i32
 
 // The C heap, for the one block DuckDB keeps on the binding's behalf: the slot a scalar function's

@@ -166,7 +166,7 @@ c const
     TYPE_SQLNULL:      i32 = "DUCKDB_TYPE_SQLNULL"
 
 // ## Opening and connecting
-extern "duckdb_library_version" library_version() -> *u8
+extern "duckdb_library_version" library_version() -> *const u8
 extern "duckdb_free" free(p: *u8)
 
 extern "duckdb_create_config" create_config(out: **Config) -> i32
@@ -182,10 +182,10 @@ extern "duckdb_interrupt" interrupt(con: *Connection)
 // ## Queries and the materialized result
 extern "duckdb_query" query(con: *Connection, sql: *const u8, out: *Result) -> i32
 extern "duckdb_destroy_result" destroy_result(r: *Result)
-extern "duckdb_result_error" result_error(r: *Result) -> *u8
+extern "duckdb_result_error" result_error(r: *Result) -> *const u8
 extern "duckdb_result_error_type" result_error_type(r: *Result) -> i32
 extern "duckdb_column_count" column_count(r: *Result) -> u64
-extern "duckdb_column_name" column_name(r: *Result, col: u64) -> *u8
+extern "duckdb_column_name" column_name(r: *Result, col: u64) -> *const u8
 extern "duckdb_column_logical_type" column_logical_type(r: *Result, col: u64) -> *LogicalType
 extern "duckdb_rows_changed" rows_changed(r: *Result) -> u64
 
@@ -206,7 +206,7 @@ extern "duckdb_vector_ensure_validity_writable" vector_ensure_validity_writable(
 extern "duckdb_vector_assign_string_element_len" vector_assign_string(v: *Vector, row: u64, s: *const u8, n: u64)
 extern "duckdb_validity_row_is_valid" validity_row_is_valid(mask: *u64, row: u64) -> bool
 extern "duckdb_validity_set_row_invalid" validity_set_row_invalid(mask: *u64, row: u64)
-extern "duckdb_string_t_data" string_t_data(s: *StringT) -> *u8
+extern "duckdb_string_t_data" string_t_data(s: *StringT) -> *const u8
 extern "duckdb_string_is_inlined" string_is_inlined(s: StringT) -> bool
 extern "duckdb_list_vector_get_child" list_child(v: *Vector) -> *Vector
 extern "duckdb_list_vector_get_size" list_size(v: *Vector) -> u64
@@ -234,7 +234,7 @@ extern "duckdb_union_type_member_type" union_type_member(t: *LogicalType, i: u64
 
 // ## Prepared statements
 extern "duckdb_prepare" prepare(con: *Connection, sql: *const u8, out: **Prepared) -> i32
-extern "duckdb_prepare_error" prepare_error(p: *Prepared) -> *u8
+extern "duckdb_prepare_error" prepare_error(p: *Prepared) -> *const u8
 extern "duckdb_destroy_prepare" destroy_prepare(p: **Prepared)
 extern "duckdb_nparams" nparams(p: *Prepared) -> u64
 extern "duckdb_param_type" param_type(p: *Prepared, i: u64) -> i32
@@ -271,7 +271,7 @@ extern "duckdb_append_timestamp" append_timestamp(a: *Appender, v: Timestamp) ->
 extern "duckdb_append_varchar_length" append_varchar(a: *Appender, s: *const u8, n: u64) -> i32
 extern "duckdb_append_blob" append_blob(a: *Appender, data: *const u8, n: u64) -> i32
 
-extern "duckdb_error_data_message" error_data_message(e: *ErrorData) -> *u8
+extern "duckdb_error_data_message" error_data_message(e: *ErrorData) -> *const u8
 extern "duckdb_destroy_error_data" destroy_error_data(e: **ErrorData)
 
 // ## Scalar functions

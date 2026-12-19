@@ -7,7 +7,7 @@ database, bound through its C API. Module `sh.sysl.duckdb`.
 
 ```hocon
 dependencies {
-  duckdb { git = "github.com/sysl-lang/duckdb", version = "0.1.1" }
+  duckdb { git = "github.com/sysl-lang/duckdb", version = "0.1.3" }
 }
 ```
 

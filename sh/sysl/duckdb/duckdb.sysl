@@ -87,7 +87,7 @@ end ErrorKind
 // A refusal of the binding's own, where DuckDB was never asked.
 private refused(message: string) -> Error = Error(Other, message)
 
-private text_of(p: *u8, otherwise: string) -> string =
+private text_of(p: *const u8, otherwise: string) -> string =
     if p == null then otherwise else from_cstring(p).unwrap_or(otherwise)
 
 // ## Opening a database
